@@ -1,70 +1,64 @@
 # MKR Source Hub
 
-An agritech sourcing and contractor management system for **MKR Hartamas Sdn. Bhd.** It provides a central dashboard for tracking hardware inventory, suppliers, contractors, and project tenders.
+An agritech sourcing and contractor management system for **MKR Hartamas Sdn. Bhd.** The Laravel 12 application provides a dashboard, hardware catalog, supplier contacts, a priced bill-of-materials builder, and contractor project history.
 
-## Features
+## Laravel application
 
-- **Operations Dashboard** — key metrics (hardware SKUs, active contractors), recent hardware additions, and a catalog breakdown by category.
-- **Hardware Catalog** (`sourcing.php`) — searchable, filterable item registry with supplier contacts, create/edit/delete, and a priced bill-of-materials (BOM) builder with print support.
-- **Contractor Registry** (`contractors.php`) — manage registered contractors with search and rating filters, review project roles, clients, periods, contract values and remarks, and protect linked engagement history from deletion.
+The Laravel version lives in `laravel/`. The original PHP version remains at the repository root so it can keep running while the Laravel version is tested.
 
-## Tech Stack
+### Requirements
 
-- **PHP** (procedural + lightweight MVC-style controllers)
-- **MySQL / MariaDB** (via PDO)
-- **Tailwind CSS** (utility styling)
-- **Lucide** icons
-- Runs on **XAMPP** (Apache + MySQL)
+- PHP 8.2 or newer with `pdo_mysql`, `mbstring`, `openssl`, and `zip`
+- Composer 2
+- MySQL or MariaDB
+- XAMPP Apache and MySQL for the included local setup
 
-## Project Structure
+Node/npm is not required for this app's current UI; Tailwind CSS and Lucide are loaded from their CDNs.
 
-```
-MKR-Source-Hub/
-├── assets/                 # CSS, images, logos
-├── config/
-│   └── database.php        # PDO connection settings
-├── controllers/
-│   ├── ContractorController.php
-│   ├── DashboardController.php
-│   └── SourcingController.php
-├── includes/
-│   ├── header.php
-│   └── footer.php
-├── sql/
-│   ├── schema.sql           # Database schema + seed data
-│   └── migrations/          # Updates for existing database installations
-├── index.php               # Dashboard
-├── contractors.php         # Contractor registry
-└── sourcing.php            # Hardware catalog
-```
+### Local setup
 
-## Setup
-
-1. **Clone into your web root** (e.g. XAMPP `htdocs`):
-   ```bash
-   git clone https://github.com/Kerolapish/MKR-Source-Hub.git
+1. Start Apache and MySQL in the XAMPP Control Panel.
+2. Keep the existing `mkr_source_hub` database. It already contains the tables and data used by the legacy app.
+3. If `laravel/.env` does not exist, create it from the example and generate an application key:
+   ```powershell
+   Set-Location laravel
+   Copy-Item .env.example .env
+   php artisan key:generate
    ```
-
-2. **Start Apache and MySQL** from the XAMPP Control Panel.
-
-3. **Import the database** — open phpMyAdmin (http://localhost/phpmyadmin) and import `sql/schema.sql`. This creates the `mkr_source_hub` database along with tables and seed data.
-
-4. **Configure the connection** if needed — update credentials in `config/database.php`:
-   ```php
-   define('DB_HOST', '127.0.0.1');
-   define('DB_PORT', '3306');
-   define('DB_NAME', 'mkr_source_hub');
-   define('DB_USER', 'root');
-   define('DB_PASS', '');
+   Configure the database settings in `laravel/.env`:
+   ```dotenv
+   APP_URL=http://localhost/MKR-Source-Hub/laravel/public
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=mkr_source_hub
+   DB_USERNAME=root
+   DB_PASSWORD=
    ```
+4. From the `laravel/` directory, install PHP dependencies if needed:
+   ```powershell
+   composer install
+   ```
+   If Composer reports that ZIP support is missing, enable `extension=zip` in XAMPP's `php.ini` and reopen the terminal.
+5. Open the Laravel version at [http://localhost/MKR-Source-Hub/laravel/public/](http://localhost/MKR-Source-Hub/laravel/public/). The original app remains available at [http://localhost/MKR-Source-Hub/](http://localhost/MKR-Source-Hub/).
 
-5. **Open the app** at http://localhost/MKR-Source-Hub/
+The Laravel models use the existing `suppliers`, `hardware_items`, `contractors`, `projects`, and `contractor_projects` tables. Migration guards preserve tables that already exist; do not run `migrate:fresh` against the shared database.
 
-For an existing database, run `sql/migrations/001_preserve_contractor_project_history.sql` once in phpMyAdmin or a MySQL client. This prevents contractor deletion from cascading into linked project engagement records.
+For a brand-new database, import `sql/schema.sql` to create the full schema and sample records. For an existing installation, run `sql/migrations/001_preserve_contractor_project_history.sql` once if it has not already been applied.
 
-## Database Schema
+### Tests
 
-The schema includes: `users`, `suppliers`, `hardware_items`, `contractors`, `projects`, and `contractor_projects` (a junction table linking contractors to projects). See `sql/schema.sql` for full definitions and seed data.
+From `laravel/`, run:
+
+```powershell
+php artisan test
+```
+
+Tests use an in-memory SQLite database and do not write to the shared MySQL database.
+
+## Legacy PHP application
+
+The original PHP version is retained at the repository root during the Laravel migration. It uses PDO and the same MySQL database. Its main pages are `index.php`, `sourcing.php`, and `contractors.php`.
 
 ## License
 

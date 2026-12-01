@@ -1,7 +1,7 @@
 <?php
 /**
  * includes/header.php
- * Navigation header aligned with MKR Hartamas Blue & Cyan Theme
+ * Shared navigation for MKR Hartamas Source Hub
  * MKR Hartamas Sdn. Bhd.
  */
 
@@ -53,15 +53,15 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
     <!-- External Custom Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=4" />
 </head>
 
-<body class="bg-[#0b1329] text-gray-100 flex flex-col min-h-screen">
+<body class="bg-[#f8fafc] text-slate-900 flex flex-col min-h-screen">
 
     <!-- ============================================================
-         TOP NAVIGATION BAR (MKR Hartamas Blue Theme)
+         TOP NAVIGATION BAR
          ============================================================ -->
-    <header class="sticky top-0 z-50 bg-[#0f172a]/95 backdrop-blur-md border-b border-blue-900/60 shadow-lg shadow-blue-950/40">
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
 
@@ -70,11 +70,11 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
                     <div class="h-10 flex items-center gap-3">
                         <img src="assets/picture/logo mkr.jpg" alt="MKR Hartamas Logo" class="h-10 w-auto rounded-lg object-contain shadow-md group-hover:opacity-90 transition-opacity" />
                         <div class="leading-tight">
-                            <span class="block text-sm font-black tracking-wider text-white uppercase group-hover:text-sky-300 transition-colors">
-                                MKR-SOURCE-HUB
+                            <span class="block text-sm font-bold tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors">
+                                MKR Source Hub
                             </span>
-                            <span class="block text-[10px] text-sky-400 font-mono tracking-widest uppercase">
-                                MKR HARTAMAS
+                            <span class="block text-[10px] text-slate-500 tracking-wide">
+                                MKR Hartamas
                             </span>
                         </div>
                     </div>
@@ -84,17 +84,17 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
                 <nav class="hidden md:flex items-center gap-1 h-full" aria-label="Main navigation">
                     <?php
                     $navItems = [
-                        ['href' => 'index.php',       'label' => 'DASHBOARD',         'icon' => 'layout-dashboard'],
-                        ['href' => 'sourcing.php',    'label' => 'HARDWARE CATALOG',  'icon' => 'package-search'],
-                        ['href' => 'contractors.php', 'label' => 'CONTRACTORS',       'icon' => 'hard-hat'],
+                        ['href' => 'index.php',       'label' => 'Dashboard',         'icon' => 'layout-dashboard'],
+                        ['href' => 'sourcing.php',    'label' => 'Hardware catalog',  'icon' => 'package-search'],
+                        ['href' => 'contractors.php', 'label' => 'Contractors',       'icon' => 'hard-hat'],
                     ];
 
                     foreach ($navItems as $item):
                         $isActive = ($currentPage === $item['href']);
-                        $activeClasses = $isActive ? 'nav-link-active font-bold' : 'text-gray-300 hover:text-white hover:bg-blue-900/40';
+                        $activeClasses = $isActive ? 'nav-link-active font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100';
                     ?>
                     <a href="<?= htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8') ?>"
-                       class="flex items-center gap-2 px-4 h-full text-xs font-semibold tracking-wider transition-colors duration-150 <?= $activeClasses ?>">
+                       class="flex items-center gap-2 px-3 h-full text-sm font-medium tracking-normal transition-colors duration-150 <?= $activeClasses ?>">
                         <i data-lucide="<?= htmlspecialchars($item['icon'], ENT_QUOTES, 'UTF-8') ?>" class="w-4 h-4"></i>
                         <span><?= htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
@@ -104,23 +104,23 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
                 <!-- RIGHT: DATE & USER BADGE -->
                 <div class="flex items-center gap-4 flex-shrink-0">
                     <!-- Wireframe Date Badge in Sky Blue -->
-                    <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-blue-950/60 border border-blue-800/60 rounded text-xs font-mono text-sky-300">
+                    <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-600">
                         <i data-lucide="calendar" class="w-3.5 h-3.5 text-sky-400"></i>
-                        <span>[ <?= date('d M Y') ?> ]</span>
+                        <span><?= date('d M Y') ?></span>
                     </div>
 
                     <!-- User Circle Avatar -->
-                    <div class="flex items-center gap-2.5 bg-blue-900/60 border border-blue-700/60 rounded-full px-3 py-1.5 cursor-default" title="Muhammad Khairulhafiz (Procurement Staff)">
-                        <div class="flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white font-extrabold text-xs shadow-inner">
+                    <div class="flex items-center gap-2.5 bg-slate-100 border border-slate-200 rounded-full px-3 py-1.5 cursor-default" title="Muhammad Khairulhafiz (Procurement Staff)">
+                        <div class="flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-xs">
                             U
                         </div>
-                        <span class="hidden sm:inline text-xs font-semibold text-blue-100">
+                        <span class="hidden sm:inline text-xs font-semibold text-slate-700">
                             Khairulhafiz
                         </span>
                     </div>
 
                     <!-- Mobile Menu Trigger -->
-                    <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-400 hover:text-white" aria-label="Toggle menu">
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-500 hover:text-slate-900" aria-label="Toggle menu">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -129,13 +129,13 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="md:hidden hidden border-t border-blue-900 bg-[#0f172a] px-4 py-3 space-y-1">
+        <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
             <?php foreach ($navItems as $item):
                 $isActive = ($currentPage === $item['href']);
-                $mobileActiveClasses = $isActive ? 'text-sky-400 bg-blue-600/20 font-bold' : 'text-gray-300 hover:text-white';
+                $mobileActiveClasses = $isActive ? 'text-blue-700 bg-blue-50 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50';
             ?>
             <a href="<?= htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8') ?>"
-               class="flex items-center gap-2 px-3 py-2 rounded text-xs font-semibold tracking-wider <?= $mobileActiveClasses ?>">
+               class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium tracking-normal <?= $mobileActiveClasses ?>">
                 <i data-lucide="<?= htmlspecialchars($item['icon'], ENT_QUOTES, 'UTF-8') ?>" class="w-4 h-4"></i>
                 <?= htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') ?>
             </a>

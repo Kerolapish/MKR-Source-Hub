@@ -29,7 +29,7 @@ $totalContractorsCount = count($contractors);
 $historyContractor     = $historyId > 0 ? $controller->getContractor($historyId) : null;
 $projectHistory        = $historyContractor ? $controller->getProjectHistory($historyId) : [];
 
-$pageTitle = 'Contractor Registry';
+$pageTitle = 'Contractors';
 
 function e(string $val): string {
     return htmlspecialchars($val, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -112,15 +112,15 @@ require_once __DIR__ . '/includes/header.php';
     <!-- ── WIREFRAME TITLE BAR ───────────────────────────────────────────────── -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-blue-900/60 pb-4">
         <div>
-            <h1 class="text-xl font-extrabold text-white uppercase tracking-wider font-mono">
-                CONTRACTOR REGISTRY
+            <h1 class="text-2xl font-semibold text-slate-900 tracking-tight">
+                Contractors
             </h1>
         </div>
 
         <button id="open-add-btn" type="button"
-                class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded shadow-lg shadow-blue-950/50 transition-all">
+                class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg shadow-sm transition-all">
             <i data-lucide="user-plus" class="w-4 h-4"></i>
-            NEW CONTRACTOR
+            Add contractor
         </button>
     </div>
 
@@ -130,7 +130,7 @@ require_once __DIR__ . '/includes/header.php';
 
             <div class="flex flex-wrap items-center gap-3 w-full md:w-auto flex-1">
                 <div class="relative min-w-[240px] flex-1 md:flex-initial">
-                    <input type="text" name="q" value="<?= e($search) ?>" placeholder="[ Search contractors... ]"
+                    <input type="text" name="q" value="<?= e($search) ?>" placeholder="Search contractors..."
                            class="w-full bg-[#0b1329] border border-blue-900/80 rounded px-3 py-2 pl-9 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-sky-400 font-mono">
                     <i data-lucide="search" class="w-4 h-4 text-sky-400/60 absolute left-2.5 top-2.5"></i>
                 </div>

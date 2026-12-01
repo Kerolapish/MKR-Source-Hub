@@ -1,7 +1,7 @@
 <?php
 /**
  * includes/footer.php
- * Site-wide footer aligned with MKR Hartamas Blue & Cyan Theme
+ * Shared footer for MKR Hartamas Source Hub
  * MKR Hartamas Sdn. Bhd.
  */
 ?>

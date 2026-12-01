@@ -1,0 +1,222 @@
+/**
+ * MKR-Source-Hub shared interface theme
+ */
+
+:root {
+    color-scheme: light;
+    --mkr-page: #f8fafc;
+    --mkr-surface: #ffffff;
+    --mkr-muted: #f1f5f9;
+    --mkr-border: #e2e8f0;
+    --mkr-text: #0f172a;
+    --mkr-secondary: #475569;
+    --mkr-subtle: #64748b;
+    --mkr-accent: #2563eb;
+}
+
+body {
+    background-color: var(--mkr-page) !important;
+    color: var(--mkr-text) !important;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+    letter-spacing: normal;
+}
+
+[class~="bg-[#0f172a]"],
+[class~="bg-[#0f172a]/95"] {
+    background-color: var(--mkr-surface) !important;
+}
+
+[class~="bg-[#0b1329]"] {
+    background-color: var(--mkr-page) !important;
+}
+
+[class~="bg-blue-950/90"],
+[class~="bg-blue-950/70"],
+[class~="bg-blue-950/60"],
+[class~="bg-blue-950/50"],
+[class~="bg-blue-950/40"],
+[class~="bg-blue-950"] {
+    background-color: var(--mkr-muted) !important;
+}
+
+[class~="bg-blue-900/60"],
+[class~="bg-blue-900/40"],
+[class~="bg-blue-900"] {
+    background-color: #eff6ff !important;
+}
+
+[class~="bg-blue-600/20"] {
+    background-color: #eff6ff !important;
+}
+
+[class~="text-white"],
+[class~="text-gray-100"],
+[class~="text-gray-200"] {
+    color: var(--mkr-text) !important;
+}
+
+[class~="text-gray-300"],
+[class~="text-blue-100"],
+[class~="text-blue-200"] {
+    color: var(--mkr-secondary) !important;
+}
+
+[class~="text-gray-400"],
+[class~="text-gray-500"],
+[class~="text-blue-300"],
+[class~="text-blue-300/70"],
+[class~="text-blue-300/60"],
+[class~="text-blue-400/60"] {
+    color: var(--mkr-subtle) !important;
+}
+
+[class~="text-sky-300"],
+[class~="text-sky-400"],
+[class~="text-sky-400/60"],
+[class~="text-sky-400/80"],
+[class~="text-blue-400"] {
+    color: var(--mkr-accent) !important;
+}
+
+[class~="text-cyan-300"],
+[class~="text-cyan-400"] {
+    color: #0e7490 !important;
+}
+
+[class~="text-indigo-400"] {
+    color: #4338ca !important;
+}
+
+[class~="text-red-400"] {
+    color: #b91c1c !important;
+}
+
+[class~="bg-red-950/40"] {
+    background-color: #fef2f2 !important;
+}
+
+[class~="bg-red-900/60"] {
+    background-color: #fee2e2 !important;
+}
+
+[class~="hover:bg-red-900/60"]:hover {
+    background-color: #fee2e2 !important;
+}
+
+[class~="hover:bg-blue-900"]:hover,
+[class~="hover:bg-blue-950/50"]:hover {
+    background-color: #dbeafe !important;
+}
+
+[class~="hover:text-white"]:hover {
+    color: var(--mkr-accent) !important;
+}
+
+[class~="border-red-800/50"] {
+    border-color: #fecaca !important;
+}
+
+[class~="bg-blue-600"][class~="text-white"],
+[class~="bg-blue-500"][class~="text-white"] {
+    color: #ffffff !important;
+}
+
+[class~="border-blue-900/60"],
+[class~="border-blue-900/80"],
+[class~="border-blue-900"],
+[class~="border-blue-800/80"],
+[class~="border-blue-800/60"],
+[class~="border-blue-800"],
+[class~="border-blue-700/60"],
+[class~="border-blue-700"],
+[class~="border-blue-900/40"] {
+    border-color: var(--mkr-border) !important;
+}
+
+[class~="border-sky-400/40"] {
+    border-color: #bfdbfe !important;
+}
+
+[class~="border-dashed"] {
+    border-style: solid !important;
+}
+
+[class~="shadow-lg"],
+[class~="shadow-xl"],
+[class~="shadow-blue-950/40"],
+[class~="shadow-blue-950/50"] {
+    box-shadow: 0 8px 24px rgb(15 23 42 / 0.06) !important;
+}
+
+[class~="uppercase"] {
+    letter-spacing: 0.025em;
+}
+
+h1[class~="uppercase"],
+h2[class~="uppercase"],
+button[class~="uppercase"] {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+input:not([type="hidden"]),
+select,
+textarea {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: var(--mkr-text) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 3px rgb(59 130 246 / 0.12);
+}
+
+.nav-link-active {
+    position: relative;
+    align-self: center;
+    height: calc(100% - 1rem);
+    margin-block: 0.5rem;
+    border-radius: 0.75rem;
+    color: var(--mkr-accent) !important;
+    background-color: #eff6ff !important;
+}
+
+.nav-link-active::after {
+    display: none;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--mkr-page);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+}

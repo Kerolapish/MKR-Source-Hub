@@ -46,14 +46,14 @@ require_once __DIR__ . '/includes/header.php';
             <!-- ── PAGE HEADING ──────────────────────────────────────────── -->
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
-                    <h1 class="text-2xl font-bold text-white tracking-tight">
-                        Operations Dashboard
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+                        Overview
                     </h1>
-                    <p class="text-sm text-blue-200/70 mt-1">
-                        Real-time overview of sourcing inventory, contractors &amp; project tenders.
+                    <p class="text-sm text-slate-500 mt-1">
+                        Sourcing inventory, contractors, and recent hardware at a glance.
                     </p>
                 </div>
-                <div class="flex items-center gap-2 text-xs text-sky-300 bg-blue-950/60 border border-blue-800/60 rounded-lg px-3 py-2 font-mono">
+                <div class="flex items-center gap-2 text-xs text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-2">
                     <i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i>
                     <span>Last updated: <?= e(date('d M Y, H:i')) ?></span>
                 </div>
@@ -116,7 +116,7 @@ require_once __DIR__ . '/includes/header.php';
 
             <!-- ── QUICK ACTIONS ─────────────────────────────────────────── -->
             <section aria-label="Quick actions">
-                <h2 class="text-xs font-bold text-sky-400 uppercase tracking-widest font-mono mb-3">
+                <h2 class="text-sm font-semibold text-slate-700 mb-3">
                     Quick Actions
                 </h2>
                 <div class="flex flex-wrap gap-3">

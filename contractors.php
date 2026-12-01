@@ -21,10 +21,13 @@ $flashError   = $_GET['error'] ?? null;
 // Search & Filter parameters
 $search    = trim($_GET['q'] ?? '');
 $minRating = (float) ($_GET['min_rating'] ?? 0.0);
+$historyId = max(0, (int) ($_GET['history_id'] ?? 0));
 
 // Fetch data from controller
 $contractors           = $controller->getFilteredContractors($search, $minRating);
 $totalContractorsCount = count($contractors);
+$historyContractor     = $historyId > 0 ? $controller->getContractor($historyId) : null;
+$projectHistory        = $historyContractor ? $controller->getProjectHistory($historyId) : [];
 
 $pageTitle = 'Contractor Registry';
 
@@ -50,6 +53,60 @@ require_once __DIR__ . '/includes/header.php';
         <i data-lucide="alert-triangle" class="w-5 h-5 flex-shrink-0"></i>
         <span><?= e($flashError) ?></span>
     </div>
+    <?php endif; ?>
+
+    <?php if ($historyId > 0): ?>
+    <section class="bg-[#0f172a] border border-blue-900/60 rounded-xl overflow-hidden shadow-lg" aria-label="Contractor project history">
+        <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-blue-900/60 bg-blue-950/40">
+            <div>
+                <h2 class="text-sm font-bold text-white font-mono uppercase tracking-wider">
+                    <?= $historyContractor ? e($historyContractor['company_name']) : 'CONTRACTOR NOT FOUND' ?>
+                </h2>
+                <p class="text-xs text-blue-300/70 mt-1">Project engagement history</p>
+            </div>
+            <a href="contractors.php" class="text-xs text-sky-400 hover:text-white underline">Close history</a>
+        </div>
+
+        <?php if (!$historyContractor): ?>
+        <p class="px-5 py-6 text-sm text-gray-400">This contractor could not be found.</p>
+        <?php elseif (empty($projectHistory)): ?>
+        <p class="px-5 py-6 text-sm text-gray-400">No project engagements have been recorded for this contractor.</p>
+        <?php else: ?>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-blue-950/50 text-blue-200 text-[11px] font-mono font-bold uppercase tracking-wider">
+                        <th class="py-3 px-4">PROJECT / CLIENT</th>
+                        <th class="py-3 px-4">ROLE</th>
+                        <th class="py-3 px-4">PERIOD</th>
+                        <th class="py-3 px-4">STATUS</th>
+                        <th class="py-3 px-4 text-right">CONTRACT VALUE</th>
+                        <th class="py-3 px-4">REMARKS</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-blue-950 text-xs">
+                    <?php foreach ($projectHistory as $project): ?>
+                    <tr>
+                        <td class="py-3 px-4">
+                            <div class="font-semibold text-white"><?= e($project['project_title']) ?></div>
+                            <div class="text-gray-400 mt-1"><?= e($project['client_agency']) ?></div>
+                        </td>
+                        <td class="py-3 px-4 text-gray-300"><?= e($project['role_assigned']) ?></td>
+                        <td class="py-3 px-4 font-mono text-gray-300">
+                            <?= e($project['start_date']) ?> – <?= e($project['end_date']) ?>
+                        </td>
+                        <td class="py-3 px-4 text-gray-300"><?= e($project['status']) ?></td>
+                        <td class="py-3 px-4 text-right font-mono text-white">
+                            RM <?= number_format((float) $project['contract_value'], 2) ?>
+                        </td>
+                        <td class="py-3 px-4 text-gray-400"><?= e($project['remarks'] ?? '') ?></td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <?php endif; ?>
+    </section>
     <?php endif; ?>
 
     <!-- ── WIREFRAME TITLE BAR ───────────────────────────────────────────────── -->
@@ -184,7 +241,7 @@ require_once __DIR__ . '/includes/header.php';
                         <th class="py-3 px-4 w-32">RATING</th>
                         <th class="py-3 px-4 w-24 text-center">JOBS</th>
                         <th class="py-3 px-4 w-28">SINCE</th>
-                        <th class="py-3 px-4 w-28 text-center">ACTIONS</th>
+                        <th class="py-3 px-4 w-40 text-center">ACTIONS</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-blue-950 text-xs">
@@ -237,6 +294,10 @@ require_once __DIR__ . '/includes/header.php';
                         </td>
                         <td class="py-3.5 px-4 text-center">
                             <div class="flex items-center justify-center gap-1.5">
+                                <a href="contractors.php?history_id=<?= (int) $con['id'] ?>"
+                                   class="px-2 py-1 bg-blue-950 hover:bg-blue-900 text-sky-300 border border-blue-800/80 rounded text-[11px] font-mono">
+                                    History
+                                </a>
                                 <button type="button"
                                         onclick="editContractor(<?= htmlspecialchars(json_encode($con), ENT_QUOTES, 'UTF-8') ?>)"
                                         class="px-2 py-1 bg-blue-950 hover:bg-blue-900 text-sky-300 border border-blue-800/80 rounded text-[11px] font-mono">

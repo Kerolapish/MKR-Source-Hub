@@ -98,6 +98,16 @@ class ContractorController
         $contractorId = (int) ($_POST['contractor_id'] ?? 0);
         if ($contractorId > 0) {
             try {
+                $history = $this->pdo->prepare(
+                    'SELECT COUNT(*) FROM `contractor_projects` WHERE `contractor_id` = ?'
+                );
+                $history->execute([$contractorId]);
+
+                if ((int) $history->fetchColumn() > 0) {
+                    header('Location: contractors.php?error=' . urlencode('Cannot delete contractor: Project history is linked to this contractor.'));
+                    exit;
+                }
+
                 $stmt = $this->pdo->prepare('DELETE FROM `contractors` WHERE `id` = ?');
                 $stmt->execute([$contractorId]);
                 header('Location: contractors.php?success=' . urlencode('Contractor deleted successfully!'));
@@ -143,5 +153,31 @@ class ContractorController
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($params);
         return $stmt->fetchAll();
+    }
+
+    public function getProjectHistory(int $contractorId): array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT p.`project_title`, p.`client_agency`, p.`start_date`, p.`end_date`,
+                    p.`status`, cp.`role_assigned`, cp.`contract_value`, cp.`remarks`
+             FROM `contractor_projects` cp
+             INNER JOIN `projects` p ON p.`id` = cp.`project_id`
+             WHERE cp.`contractor_id` = ?
+             ORDER BY p.`start_date` DESC, p.`id` DESC'
+        );
+        $stmt->execute([$contractorId]);
+
+        return $stmt->fetchAll();
+    }
+
+    public function getContractor(int $contractorId): ?array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT `id`, `company_name` FROM `contractors` WHERE `id` = ?'
+        );
+        $stmt->execute([$contractorId]);
+        $contractor = $stmt->fetch();
+
+        return $contractor === false ? null : $contractor;
     }
 }

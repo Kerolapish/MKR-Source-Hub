@@ -136,7 +136,9 @@ class SourcingController
         }
 
         $sql = '
-            SELECT h.*, s.`supplier_name`
+            SELECT h.*, s.`supplier_name`, s.`contact_person` AS `supplier_contact`,
+                   s.`email` AS `supplier_email`, s.`phone_number` AS `supplier_phone`,
+                   s.`location` AS `supplier_location`
             FROM `hardware_items` h
             LEFT JOIN `suppliers` s ON s.`id` = h.`supplier_id`
         ';

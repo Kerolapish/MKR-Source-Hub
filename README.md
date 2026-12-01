@@ -5,8 +5,8 @@ An agritech sourcing and contractor management system for **MKR Hartamas Sdn. Bh
 ## Features
 
 - **Operations Dashboard** — key metrics (hardware SKUs, active contractors), recent hardware additions, and a catalog breakdown by category.
-- **Hardware Catalog** (`sourcing.php`) — searchable, filterable item registry with create/edit/delete, categorized by Sensor, Microcontroller, Fertigation, Network, and Machinery.
-- **Contractor Registry** (`contractors.php`) — manage registered contractors with search, rating filters, and full CRUD.
+- **Hardware Catalog** (`sourcing.php`) — searchable, filterable item registry with supplier contacts, create/edit/delete, and a priced bill-of-materials (BOM) builder with print support.
+- **Contractor Registry** (`contractors.php`) — manage registered contractors with search and rating filters, review project roles, clients, periods, contract values and remarks, and protect linked engagement history from deletion.
 
 ## Tech Stack
 
@@ -31,7 +31,8 @@ MKR-Source-Hub/
 │   ├── header.php
 │   └── footer.php
 ├── sql/
-│   └── schema.sql          # Database schema + seed data
+│   ├── schema.sql           # Database schema + seed data
+│   └── migrations/          # Updates for existing database installations
 ├── index.php               # Dashboard
 ├── contractors.php         # Contractor registry
 └── sourcing.php            # Hardware catalog
@@ -58,6 +59,8 @@ MKR-Source-Hub/
    ```
 
 5. **Open the app** at http://localhost/MKR-Source-Hub/
+
+For an existing database, run `sql/migrations/001_preserve_contractor_project_history.sql` once in phpMyAdmin or a MySQL client. This prevents contractor deletion from cascading into linked project engagement records.
 
 ## Database Schema
 

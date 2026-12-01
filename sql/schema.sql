@@ -107,7 +107,7 @@ CREATE TABLE IF NOT EXISTS `contractor_projects` (
     UNIQUE KEY `uq_contractor_project` (`contractor_id`, `project_id`),
     CONSTRAINT `fk_cp_contractor`
         FOREIGN KEY (`contractor_id`) REFERENCES `contractors`(`id`)
-        ON UPDATE CASCADE ON DELETE CASCADE,
+        ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT `fk_cp_project`
         FOREIGN KEY (`project_id`) REFERENCES `projects`(`id`)
         ON UPDATE CASCADE ON DELETE CASCADE

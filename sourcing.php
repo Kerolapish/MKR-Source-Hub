@@ -190,6 +190,41 @@ require_once __DIR__ . '/includes/header.php';
         </form>
     </div>
 
+    <section id="bom-panel" class="hidden bg-[#0f172a] border border-blue-900/60 rounded-xl overflow-hidden shadow-lg" aria-label="Bill of materials">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 py-4 border-b border-blue-900/60 bg-blue-950/40">
+            <div>
+                <h2 class="text-sm font-bold text-white font-mono uppercase tracking-wider">Bill of Materials</h2>
+                <p class="text-xs text-blue-300/70 mt-1"><span id="bom-item-count">0</span> units selected</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="window.print()" class="px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs font-bold">PRINT BOM</button>
+                <button type="button" onclick="clearBom()" class="px-3 py-2 bg-blue-950 hover:bg-blue-900 border border-blue-800 text-gray-300 rounded text-xs">CLEAR</button>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-blue-950/50 text-blue-200 text-[11px] font-mono font-bold uppercase tracking-wider">
+                        <th class="py-3 px-4">ITEM</th>
+                        <th class="py-3 px-4">CATEGORY / SUPPLIER</th>
+                        <th class="py-3 px-4 text-right">UNIT PRICE</th>
+                        <th class="py-3 px-4">QUANTITY</th>
+                        <th class="py-3 px-4 text-right">LINE TOTAL</th>
+                        <th class="py-3 px-4 print:hidden"></th>
+                    </tr>
+                </thead>
+                <tbody id="bom-items" class="divide-y divide-blue-950 text-xs"></tbody>
+                <tfoot>
+                    <tr class="border-t border-blue-800">
+                        <th colspan="4" class="py-3 px-4 text-right text-white uppercase">Estimated Total</th>
+                        <th id="bom-total" class="py-3 px-4 text-right font-mono font-bold text-sky-300">RM 0.00</th>
+                        <th class="print:hidden"></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+
     <!-- ── DATA TABLE ───────────────────────────────────────────────────────── -->
     <div class="bg-[#0f172a] border border-blue-900/60 rounded-xl overflow-hidden shadow-lg">
         <div class="overflow-x-auto">
@@ -201,13 +236,14 @@ require_once __DIR__ . '/includes/header.php';
                         <th class="py-3 px-4 w-36">CATEGORY</th>
                         <th class="py-3 px-4 w-32">LEAD TIME</th>
                         <th class="py-3 px-4 w-32 text-right">UNIT PRICE</th>
+                        <th class="py-3 px-4 w-36 text-center">BOM QUANTITY</th>
                         <th class="py-3 px-4 w-28 text-center">ACTIONS</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-blue-950 text-xs">
                     <?php if (empty($items)): ?>
                     <tr>
-                        <td colspan="6" class="py-8 text-center text-gray-500 font-mono">
+                        <td colspan="7" class="py-8 text-center text-gray-500 font-mono">
                             No hardware items found matching your filters.
                         </td>
                     </tr>
@@ -223,7 +259,12 @@ require_once __DIR__ . '/includes/header.php';
                         ];
                         $badgeClass = $catColors[$item['category']] ?? 'bg-blue-950 text-blue-400 border-blue-800';
                     ?>
-                    <tr class="hover:bg-blue-950/40 transition-colors">
+                    <tr class="hover:bg-blue-950/40 transition-colors"
+                        data-item-id="<?= (int) $item['id'] ?>"
+                        data-item-name="<?= e($item['item_name']) ?>"
+                        data-item-category="<?= e($item['category']) ?>"
+                        data-item-supplier="<?= e($item['supplier_name'] ?? 'N/A') ?>"
+                        data-item-unit-cost="<?= e((string) $item['unit_cost']) ?>">
                         <td class="py-3.5 px-4 font-mono font-semibold text-sky-400 select-all">
                             <?= e($code) ?>
                         </td>
@@ -237,6 +278,12 @@ require_once __DIR__ . '/includes/header.php';
                             <div class="text-[10px] text-sky-400/80 font-mono mt-0.5">
                                 Supplier: <?= e($item['supplier_name'] ?? 'N/A') ?>
                             </div>
+                            <div class="text-[10px] text-gray-400 mt-0.5">
+                                Contact: <?= e($item['supplier_contact'] ?? 'N/A') ?>
+                                · <?= e($item['supplier_email'] ?? 'N/A') ?>
+                                · <?= e($item['supplier_phone'] ?? 'N/A') ?>
+                                · <?= e($item['supplier_location'] ?? 'N/A') ?>
+                            </div>
                         </td>
                         <td class="py-3.5 px-4">
                             <span class="inline-block px-2.5 py-1 rounded text-[10px] font-bold font-mono border <?= $badgeClass ?>">
@@ -248,6 +295,17 @@ require_once __DIR__ . '/includes/header.php';
                         </td>
                         <td class="py-3.5 px-4 text-right font-mono font-bold text-white text-sm">
                             RM <?= number_format((float)$item['unit_cost'], 2) ?>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <input type="number" min="1" step="1" value="1" id="bom-quantity-<?= (int) $item['id'] ?>"
+                                       aria-label="Quantity for <?= e($item['item_name']) ?>"
+                                       class="w-16 bg-[#0b1329] border border-blue-900/80 rounded px-2 py-1 text-center text-xs text-white font-mono">
+                                <button type="button" onclick="addToBom(<?= (int) $item['id'] ?>)"
+                                        class="px-2 py-1 bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-800/80 rounded text-[11px] font-mono">
+                                    Add
+                                </button>
+                            </div>
                         </td>
                         <td class="py-3.5 px-4 text-center">
                             <div class="flex items-center justify-center gap-1.5">
@@ -293,6 +351,11 @@ require_once __DIR__ . '/includes/header.php';
     const inputLeadTime   = document.getElementById('input-lead-time');
     const inputSpec       = document.getElementById('input-specifications');
     const submitBtn       = document.getElementById('submit-btn');
+    const bomPanel        = document.getElementById('bom-panel');
+    const bomItemsBody    = document.getElementById('bom-items');
+    const bomItemCount    = document.getElementById('bom-item-count');
+    const bomTotal        = document.getElementById('bom-total');
+    const bomEntries      = new Map();
 
     function showForm(isEdit = false) {
         formContainer.classList.remove('hidden');
@@ -337,6 +400,136 @@ require_once __DIR__ . '/includes/header.php';
         showForm(true);
         formContainer.scrollIntoView({ behavior: 'smooth' });
     }
+
+    function formatCurrency(amount) {
+        return 'RM ' + amount.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function addToBom(itemId) {
+        const row = document.querySelector('[data-item-id="' + itemId + '"]');
+        const quantityInput = document.getElementById('bom-quantity-' + itemId);
+
+        if (!row || !quantityInput) {
+            return;
+        }
+
+        const quantity = Number(quantityInput.value);
+        if (!Number.isSafeInteger(quantity) || quantity < 1) {
+            quantityInput.setCustomValidity('Enter a whole number greater than zero.');
+            quantityInput.reportValidity();
+            return;
+        }
+
+        quantityInput.setCustomValidity('');
+        const existing = bomEntries.get(itemId);
+        bomEntries.set(itemId, {
+            name: row.dataset.itemName,
+            category: row.dataset.itemCategory,
+            supplier: row.dataset.itemSupplier,
+            unitCost: Number(row.dataset.itemUnitCost),
+            quantity: quantity + (existing ? existing.quantity : 0)
+        });
+        renderBom();
+    }
+
+    function renderBom() {
+        bomItemsBody.textContent = '';
+        let unitCount = 0;
+        let total = 0;
+
+        bomEntries.forEach((item, itemId) => {
+            unitCount += item.quantity;
+            total += item.quantity * item.unitCost;
+            const row = document.createElement('tr');
+
+            const itemCell = document.createElement('td');
+            itemCell.className = 'py-3 px-4 font-semibold text-white';
+            itemCell.textContent = item.name;
+            row.appendChild(itemCell);
+
+            const supplierCell = document.createElement('td');
+            supplierCell.className = 'py-3 px-4 text-gray-300';
+            supplierCell.textContent = item.category + ' / ' + item.supplier;
+            row.appendChild(supplierCell);
+
+            const priceCell = document.createElement('td');
+            priceCell.className = 'py-3 px-4 text-right font-mono text-gray-300';
+            priceCell.textContent = formatCurrency(item.unitCost);
+            row.appendChild(priceCell);
+
+            const quantityCell = document.createElement('td');
+            quantityCell.className = 'py-3 px-4';
+            const quantityInput = document.createElement('input');
+            quantityInput.type = 'number';
+            quantityInput.min = '1';
+            quantityInput.step = '1';
+            quantityInput.value = String(item.quantity);
+            quantityInput.setAttribute('aria-label', 'Quantity for ' + item.name);
+            quantityInput.className = 'w-20 bg-[#0b1329] border border-blue-900/80 rounded px-2 py-1 text-center text-xs text-white font-mono print:hidden';
+            quantityInput.addEventListener('change', function () {
+                const nextQuantity = Number(quantityInput.value);
+                if (!Number.isSafeInteger(nextQuantity) || nextQuantity < 1) {
+                    quantityInput.value = String(item.quantity);
+                    return;
+                }
+                item.quantity = nextQuantity;
+                renderBom();
+            });
+            quantityCell.appendChild(quantityInput);
+            const printedQuantity = document.createElement('span');
+            printedQuantity.textContent = String(item.quantity);
+            printedQuantity.className = 'hidden print:inline';
+            quantityCell.appendChild(printedQuantity);
+            row.appendChild(quantityCell);
+
+            const lineTotalCell = document.createElement('td');
+            lineTotalCell.className = 'py-3 px-4 text-right font-mono font-semibold text-white';
+            lineTotalCell.textContent = formatCurrency(item.quantity * item.unitCost);
+            row.appendChild(lineTotalCell);
+
+            const removeCell = document.createElement('td');
+            removeCell.className = 'py-3 px-4 text-right print:hidden';
+            const removeButton = document.createElement('button');
+            removeButton.type = 'button';
+            removeButton.textContent = 'Remove';
+            removeButton.className = 'text-red-400 hover:text-red-300 underline';
+            removeButton.addEventListener('click', function () {
+                bomEntries.delete(itemId);
+                renderBom();
+            });
+            removeCell.appendChild(removeButton);
+            row.appendChild(removeCell);
+            bomItemsBody.appendChild(row);
+        });
+
+        bomItemCount.textContent = String(unitCount);
+        bomTotal.textContent = formatCurrency(total);
+        bomPanel.classList.toggle('hidden', bomEntries.size === 0);
+    }
+
+    function clearBom() {
+        bomEntries.clear();
+        renderBom();
+    }
 </script>
+
+<style>
+    @media print {
+        body * { visibility: hidden !important; }
+        #bom-panel, #bom-panel * { visibility: visible !important; }
+        #bom-panel {
+            display: block !important;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            background: #fff !important;
+            color: #111 !important;
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+        #bom-panel * { color: #111 !important; border-color: #777 !important; }
+        #bom-panel button, #bom-panel input { display: none !important; }
+    }
+</style>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
